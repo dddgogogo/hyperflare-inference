@@ -3740,6 +3740,7 @@ mod tests {
                     wall_ns: dur_ns,
                     queued: false,
                     readiness: None,
+                    grammar_wait_ns: None,
                 },
             }))
         }

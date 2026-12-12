@@ -2912,6 +2912,7 @@ mod tests {
             wall_ns: ns,
             queued,
             readiness: None,
+            grammar_wait_ns: None,
         }
     }
 
@@ -4969,6 +4970,7 @@ mod omni_tests {
             wall_ns: ns,
             queued,
             readiness: None,
+            grammar_wait_ns: None,
         }
     }
 

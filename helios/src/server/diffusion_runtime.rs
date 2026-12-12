@@ -2321,6 +2321,7 @@ pub(crate) mod tests {
                     wall_ns: 1_000_000,
                     queued: false,
                     readiness: None,
+                    grammar_wait_ns: None,
                 },
                 records: records.into(),
                 logprobs: None,
