@@ -475,6 +475,7 @@ fn completed(status: i64) -> FrameCompletion {
         proposal_confidence: None,
         speculative_survival: None,
         outputs: Vec::new(),
+        video_outputs: Vec::new(),
         fence: Fence(3),
         graph_index: 2,
         timing: Default::default(),
@@ -1124,6 +1125,7 @@ mod coordinator_tests {
             proposal_confidence: None,
             speculative_survival: None,
             outputs: Vec::new(),
+            video_outputs: Vec::new(),
             timing: Default::default(),
         }
     }
@@ -2506,6 +2508,7 @@ mod handoff_perf_tests {
                 proposal_confidence: None,
                 speculative_survival: None,
                 outputs: Vec::new(),
+                video_outputs: Vec::new(),
             }))
         }
 
