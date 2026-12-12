@@ -2495,6 +2495,7 @@ pub(crate) mod tests {
                           token_capacity: usize,
                           bindings: &[ValueBinding],
                           out: Option<&str>| GraphDescriptor {
+            grammar_delivery: false,
             name: name.into(),
             kind,
             sampling_mode: SamplingMode::General,
@@ -2618,6 +2619,7 @@ pub(crate) mod tests {
         ];
 
         let manifest = ExecutionManifest {
+            grammar_delivery: None,
             abi_version: crate::execution::ABI_VERSION,
             device: 0,
             context: 1,
@@ -3000,6 +3002,7 @@ pub(crate) mod tests {
             .unwrap()
             .clone();
         manifest.graphs.push(GraphDescriptor {
+            grammar_delivery: false,
             name: "vision_64".into(),
             kind: GraphKind::Vision,
             sampling_mode: SamplingMode::General,
@@ -3270,6 +3273,7 @@ pub(crate) mod tests {
             });
         }
         manifest.graphs.push(GraphDescriptor {
+            grammar_delivery: false,
             name: "vision_64".into(),
             kind: GraphKind::Vision,
             sampling_mode: SamplingMode::General,
@@ -3381,6 +3385,7 @@ pub(crate) mod tests {
             .unwrap()
             .clone();
         no_vis_manifest.graphs.push(GraphDescriptor {
+            grammar_delivery: false,
             name: "stray_vision".into(),
             kind: GraphKind::Vision,
             sampling_mode: SamplingMode::General,
