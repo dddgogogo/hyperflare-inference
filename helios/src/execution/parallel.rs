@@ -324,6 +324,11 @@ impl<E: ParallelRankEngine> ParallelCoordinator<E> {
                 "persistent workers are only supported on single-rank cores",
             ));
         }
+        if manifest.grammar_delivery.is_some() {
+            return Err(invalid(
+                "grammar_delivery is only supported on single-rank cores",
+            ));
+        }
         if manifest.has_peer_output_readbacks() {
             return Err(invalid(
                 "multi-rank output_bindings require rank_zero_only = true",
@@ -1751,6 +1756,14 @@ pub unsafe fn serve_rank_with_sleep(
             )),
         };
     }
+    if manifest.grammar_delivery.is_some() {
+        return Shutdown {
+            drained: true,
+            error: Some(invalid(
+                "grammar_delivery is only supported on single-rank cores",
+            )),
+        };
+    }
     if manifest.has_peer_output_readbacks() {
         return Shutdown {
             drained: true,
@@ -1806,6 +1819,11 @@ fn serve_rank_with_controller<E: ParallelRankEngine>(
     let result = (|| -> Result<()> {
         if world < 2 || !(1..world).contains(&rank) {
             return Err(invalid("invalid tensor-parallel peer identity"));
+        }
+        if executor.manifest().grammar_delivery.is_some() {
+            return Err(invalid(
+                "grammar_delivery is only supported on single-rank cores",
+            ));
         }
         let mut channel = Channel::new(socket)?;
         let result = (|| -> Result<()> {
